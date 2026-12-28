@@ -1,0 +1,15 @@
+<resources>
+  <string name="app_name">KyaniteKeyboard</string>
+  <string name="copy_selection">Copy selection</string>
+  <string name="paste">Paste</string>
+  <string name="copy_all">Copy all</string>
+  <string name="nothing">Nothing to copy</string>
+  <string name="copied">Copied</string>
+  <string name="enable">1. Enable in Android</string>
+  <string name="choose">2. Choose keyboard</string>
+  <string name="layout">Layout</string>
+  <string name="theme">Theme</string>
+  <string name="extra_keys">Show special keys</string>
+  <string name="vibrate">Vibrate on key press</string>
+  <string name="try_here">Try it here</string>
+</resources>

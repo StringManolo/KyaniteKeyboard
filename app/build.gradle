@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+  namespace 'io.github.stringmanolo.KyaniteKeyboard'
+  compileSdk 34
+  compileOptions { encoding 'UTF-8' }
+  defaultConfig {
+    applicationId 'io.github.stringmanolo.KyaniteKeyboard'
+    minSdk 24
+    targetSdk 34
+    versionCode 1
+    versionName '0.1.0'
+  }
+  signingConfigs {
+    release {
+      storeFile file(System.getenv('RELEASE_STORE_FILE') ?: 'release.keystore')
+      storePassword System.getenv('RELEASE_STORE_PASSWORD')
+      keyAlias System.getenv('RELEASE_KEY_ALIAS')
+      keyPassword System.getenv('RELEASE_KEY_PASSWORD')
+    }
+  }
+  buildTypes {
+    release {
+      minifyEnabled true
+      shrinkResources true
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+      signingConfig System.getenv('RELEASE_STORE_FILE') ? signingConfigs.release : signingConfigs.debug
+    }
+  }
+}

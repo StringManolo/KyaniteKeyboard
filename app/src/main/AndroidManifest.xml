@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No uses-permission on purpose: a keyboard sees everything you type, so it must not be able to send it anywhere. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:allowBackup="false" android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
+    android:theme="@android:style/Theme.DeviceDefault">
+    <activity android:name=".SettingsActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <service android:name=".KeyboardService" android:exported="true" android:label="@string/app_name"
+      android:permission="android.permission.BIND_INPUT_METHOD">
+      <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+      <meta-data android:name="android.view.im" android:resource="@xml/method" />
+    </service>
+    <provider android:name=".ConfigProvider" android:exported="true"
+      android:authorities="io.github.stringmanolo.KyaniteKeyboard.config" />
+  </application>
+</manifest>
