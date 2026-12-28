@@ -1,5 +1,10 @@
 plugins { id 'com.android.application' }
 
+// A release takes its version from the tag (v1.2.3), so the two can't drift apart
+def ref = System.getenv('GITHUB_REF_NAME') ?: ''
+def version = ref ==~ /v\d+\.\d+\.\d+/ ? ref.substring(1) : '0.1.1'
+def (major, minor, patch) = version.tokenize('.')*.toInteger()
+
 android {
   namespace 'io.github.stringmanolo.KyaniteKeyboard'
   compileSdk 34
@@ -8,8 +13,8 @@ android {
     applicationId 'io.github.stringmanolo.KyaniteKeyboard'
     minSdk 24
     targetSdk 34
-    versionCode 1
-    versionName '0.1.0'
+    versionCode major * 10000 + minor * 100 + patch
+    versionName version
   }
   signingConfigs {
     release {

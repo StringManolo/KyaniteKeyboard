@@ -1,0 +1,15 @@
+<resources>
+  <string name="app_name">KyaniteKeyboard</string>
+  <string name="copy_selection">Копировать выделенное</string>
+  <string name="paste">Вставить</string>
+  <string name="copy_all">Копировать всё</string>
+  <string name="nothing">Нечего копировать</string>
+  <string name="copied">Скопировано</string>
+  <string name="enable">1. Включить в Android</string>
+  <string name="choose">2. Выбрать клавиатуру</string>
+  <string name="layout">Раскладка</string>
+  <string name="theme">Тема</string>
+  <string name="extra_keys">Показывать специальные клавиши</string>
+  <string name="vibrate">Вибрация при нажатии</string>
+  <string name="try_here">Попробуйте здесь</string>
+</resources>
